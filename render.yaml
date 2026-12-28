@@ -1,0 +1,34 @@
+# Render Blueprint for JP News Daily (jpnewsdaily.com)
+# Deploy on Render Free Hobby Plan using Docker runtime
+services:
+  - type: web
+    name: jpnewsdaily
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: WP_ADMIN_USER
+        value: admin
+      - key: WP_ADMIN_PASSWORD
+        generateValue: true
+      - key: WP_ADMIN_EMAIL
+        value: admin@jpnewsdaily.com
+      # Optional: Set these when connecting your custom domain (https://jpnewsdaily.com)
+      - key: WP_HOME
+        sync: false
+      - key: WP_SITEURL
+        sync: false
+      # Optional: External MySQL/MariaDB (e.g., TiDB Cloud or Aiven Free MySQL)
+      # Leave empty to run immediately with built-in SQLite (zero setup)
+      - key: WORDPRESS_DB_HOST
+        sync: false
+      - key: WORDPRESS_DB_NAME
+        sync: false
+      - key: WORDPRESS_DB_USER
+        sync: false
+      - key: WORDPRESS_DB_PASSWORD
+        sync: false
+      - key: WORDPRESS_DB_SSL
+        value: "false"

@@ -1,0 +1,1580 @@
+/* ==========================================================================
+   JPニュースデイリー (JP News Daily) - モダン日本語ニュースポータルスタイル
+   ========================================================================== */
+
+:root {
+  --navy: #0f172a;
+  --navy-mid: #1e293b;
+  --crimson: #e11d48;
+  --crimson-dark: #be123c;
+  --indigo: #2563eb;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.jpnd-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- ヘッダー ---------- */
+.jpnd-header {
+  background: var(--surface);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.jpnd-topbar {
+  background: var(--navy);
+  color: #cbd5e1;
+  font-size: 13px;
+  padding: 6px 0;
+}
+
+.jpnd-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jpnd-topbar-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.jpnd-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+  animation: jpndPulse 1.8s infinite;
+}
+
+@keyframes jpndPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+  70%  { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+}
+
+.jpnd-header-main {
+  padding: 14px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.jpnd-header-main-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.jpnd-brand-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jpnd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jpnd-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--crimson) 0%, #9f1239 100%);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+}
+
+.jpnd-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.jpnd-brand-name {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+}
+
+.jpnd-brand-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.jpnd-mobile-menu-btn {
+  display: none;
+  background: var(--navy);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 検索バー */
+.jpnd-header-search {
+  flex: 1;
+  max-width: 460px;
+}
+
+.jpnd-search-form {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.jpnd-search-form:focus-within {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+}
+
+.jpnd-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: transparent;
+}
+
+.jpnd-search-btn {
+  background: var(--navy);
+  color: #ffffff;
+  border: none;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.jpnd-search-btn:hover {
+  background: var(--crimson);
+}
+
+/* カテゴリーナビ */
+.jpnd-catnav {
+  background: var(--navy);
+}
+
+.jpnd-catnav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.jpnd-catnav-list::-webkit-scrollbar {
+  display: none;
+}
+
+.jpnd-catnav-link {
+  display: block;
+  padding: 12px 18px;
+  color: #e2e8f0;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  position: relative;
+}
+
+.jpnd-catnav-link:hover,
+.jpnd-catnav-link.is-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.jpnd-catnav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--crimson);
+}
+
+/* 速報スクロールティッカー */
+.jpnd-ticker {
+  background: #fff1f2;
+  border-bottom: 1px solid #fecdd3;
+  padding: 8px 0;
+}
+
+.jpnd-ticker-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.jpnd-ticker-badge {
+  flex-shrink: 0;
+  background: var(--crimson);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 11px;
+  border-radius: 6px;
+  letter-spacing: 0.06em;
+}
+
+.jpnd-ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.jpnd-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  white-space: nowrap;
+  animation: jpndTicker 38s linear infinite;
+}
+
+.jpnd-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes jpndTicker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.jpnd-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.jpnd-ticker-item:hover .jpnd-ticker-title {
+  color: var(--crimson);
+  text-decoration: underline;
+}
+
+.jpnd-ticker-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--crimson);
+  background: #ffffff;
+  border: 1px solid #fecdd3;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+/* ---------- メインレイアウト ---------- */
+.jpnd-main {
+  padding: 26px 0 56px;
+}
+
+.jpnd-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+/* ---------- ヒーローカルーセル（Ken Burns 動く映像効果） ---------- */
+.jpnd-hero-carousel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.jpnd-hero-slides {
+  position: relative;
+}
+
+.jpnd-hero-slide {
+  display: none;
+}
+
+.jpnd-hero-slide.is-active {
+  display: block;
+  animation: jpndFadeIn 0.45s ease;
+}
+
+@keyframes jpndFadeIn {
+  from { opacity: 0.25; }
+  to   { opacity: 1; }
+}
+
+.jpnd-hero-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.jpnd-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+}
+
+.jpnd-hero-slide.is-active .jpnd-hero-img {
+  animation: jpndKenBurns 9s ease-in-out forwards;
+}
+
+@keyframes jpndKenBurns {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+}
+
+.jpnd-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 35%, rgba(15, 23, 42, 0.65) 100%);
+  pointer-events: none;
+}
+
+.jpnd-hero-badges {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 2;
+}
+
+.jpnd-badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+.jpnd-badge-crimson { background: var(--crimson); }
+.jpnd-badge-navy    { background: rgba(15, 23, 42, 0.88); }
+.jpnd-badge-new     { background: #f59e0b; color: #0f172a; }
+
+.jpnd-hero-body {
+  padding: 22px 26px 18px;
+}
+
+.jpnd-hero-title {
+  margin: 8px 0 12px;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.jpnd-hero-title a:hover {
+  color: var(--crimson);
+}
+
+.jpnd-hero-excerpt {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.jpnd-hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--border);
+  background: #f8fafc;
+}
+
+.jpnd-hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jpnd-hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.jpnd-hero-dot.is-active {
+  width: 28px;
+  background: var(--crimson);
+}
+
+.jpnd-hero-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.jpnd-arrow-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.jpnd-arrow-btn:hover {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+/* ---------- 共通メタ・セクション見出し ---------- */
+.jpnd-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.jpnd-comment-pill {
+  background: #f1f5f9;
+  color: var(--navy);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jpnd-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.jpnd-section-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--navy);
+  position: relative;
+  padding-left: 14px;
+}
+
+.jpnd-section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--crimson);
+}
+
+.jpnd-section-hint {
+  font-size: 13px;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+/* ---------- ニュースカード ---------- */
+.jpnd-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.jpnd-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.jpnd-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.jpnd-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.jpnd-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.jpnd-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.jpnd-card:hover .jpnd-card-media img {
+  transform: scale(1.07);
+}
+
+.jpnd-card-cat {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.jpnd-card-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.jpnd-card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.48;
+  color: var(--navy);
+}
+
+.jpnd-card-title a:hover {
+  color: var(--crimson);
+}
+
+.jpnd-card-excerpt {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ---------- 右サイドバー（Yahoo!ニュース風 主要トピックス＆ランキング） ---------- */
+.jpnd-sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.jpnd-panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.jpnd-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.jpnd-panel-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.jpnd-panel-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.jpnd-topics-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jpnd-topic-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.jpnd-topic-item:last-child {
+  border-bottom: none;
+}
+
+.jpnd-topic-link {
+  display: block;
+  padding: 13px 18px;
+  transition: background 0.16s ease;
+}
+
+.jpnd-topic-link:hover {
+  background: #f8fafc;
+}
+
+.jpnd-topic-link:hover .jpnd-topic-title {
+  color: var(--crimson);
+}
+
+.jpnd-topic-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.jpnd-topic-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.jpnd-new-tag {
+  background: var(--crimson);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.jpnd-topic-comments {
+  margin-left: auto;
+  color: var(--navy-mid);
+  font-weight: 700;
+}
+
+/* ランキング */
+.jpnd-ranking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jpnd-ranking-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.jpnd-ranking-item:last-child {
+  border-bottom: none;
+}
+
+.jpnd-ranking-link {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 72px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  transition: background 0.16s ease;
+}
+
+.jpnd-ranking-link:hover {
+  background: #f8fafc;
+}
+
+.jpnd-ranking-link:hover .jpnd-ranking-title {
+  color: var(--crimson);
+}
+
+.jpnd-rank-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  background: #e2e8f0;
+  color: var(--navy);
+}
+
+.jpnd-rank-num.rank-1 { background: #eab308; color: #ffffff; }
+.jpnd-rank-num.rank-2 { background: #94a3b8; color: #ffffff; }
+.jpnd-rank-num.rank-3 { background: #d97706; color: #ffffff; }
+
+.jpnd-ranking-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--navy);
+}
+
+.jpnd-ranking-meta {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-light);
+  margin-top: 3px;
+}
+
+.jpnd-ranking-thumb {
+  width: 72px;
+  height: 52px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.jpnd-ranking-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 注目コメントプレビュー */
+.jpnd-comment-preview-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jpnd-comment-preview-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.jpnd-comment-preview-item:last-child {
+  border-bottom: none;
+}
+
+.jpnd-comment-preview-link {
+  display: block;
+  padding: 13px 18px;
+}
+
+.jpnd-comment-preview-link:hover {
+  background: #f8fafc;
+}
+
+.jpnd-comment-preview-author {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--crimson);
+}
+
+.jpnd-comment-preview-text {
+  margin: 4px 0 6px;
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.jpnd-comment-preview-post {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ---------- フォトギャラリー＆ライトボックス ---------- */
+.jpnd-gallery-section {
+  margin-top: 40px;
+}
+
+.jpnd-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.jpnd-gallery-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.jpnd-gallery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.jpnd-gallery-thumb {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.jpnd-gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.jpnd-gallery-card:hover .jpnd-gallery-thumb img {
+  transform: scale(1.09);
+}
+
+.jpnd-gallery-cat {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--crimson);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+.jpnd-gallery-title {
+  display: block;
+  padding: 11px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--navy);
+}
+
+.jpnd-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.jpnd-lightbox[hidden] {
+  display: none;
+}
+
+.jpnd-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.jpnd-lightbox-dialog {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  width: 100%;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.jpnd-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  background: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.jpnd-lightbox-close:hover {
+  background: var(--crimson);
+}
+
+.jpnd-lightbox-media img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: cover;
+}
+
+.jpnd-lightbox-caption {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.jpnd-lightbox-caption p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.jpnd-lightbox-article-btn {
+  flex-shrink: 0;
+  background: var(--crimson);
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.jpnd-lightbox-article-btn:hover {
+  background: var(--crimson-dark);
+}
+
+/* ---------- 下部カテゴリー別ブロック ---------- */
+.jpnd-categories-section {
+  margin-top: 42px;
+}
+
+.jpnd-cat-blocks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.jpnd-cat-block {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.jpnd-cat-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.jpnd-cat-block-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.jpnd-more-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.jpnd-more-link:hover {
+  text-decoration: underline;
+}
+
+.jpnd-cat-lead {
+  margin-bottom: 12px;
+}
+
+.jpnd-cat-lead-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: var(--navy);
+}
+
+.jpnd-cat-lead-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.jpnd-cat-lead:hover .jpnd-cat-lead-media img {
+  transform: scale(1.06);
+}
+
+.jpnd-cat-lead-title {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.jpnd-cat-lead-title a:hover {
+  color: var(--crimson);
+}
+
+.jpnd-cat-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.jpnd-cat-sublist li {
+  border-bottom: 1px solid var(--border);
+}
+
+.jpnd-cat-sublist li:last-child {
+  border-bottom: none;
+}
+
+.jpnd-cat-sublink {
+  display: flex;
+  flex-direction: column;
+  padding: 9px 0;
+  gap: 2px;
+}
+
+.jpnd-cat-subtitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--navy);
+}
+
+.jpnd-cat-sublink:hover .jpnd-cat-subtitle {
+  color: var(--crimson);
+}
+
+.jpnd-cat-subtime {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* ---------- 記事詳細・アーカイブ・コメント ---------- */
+.jpnd-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 18px;
+}
+
+.jpnd-breadcrumb a:hover {
+  color: var(--crimson);
+}
+
+.jpnd-article-main,
+.jpnd-page-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+}
+
+.jpnd-article-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.jpnd-article-title {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+.jpnd-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+.jpnd-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.jpnd-copy-url-btn,
+.jpnd-jump-comment-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.jpnd-copy-url-btn {
+  background: var(--navy);
+  color: #ffffff;
+  border: none;
+}
+
+.jpnd-copy-url-btn:hover {
+  background: var(--crimson);
+}
+
+.jpnd-jump-comment-btn {
+  background: #f1f5f9;
+  color: var(--navy);
+  border: 1px solid #cbd5e1;
+}
+
+.jpnd-article-hero {
+  margin: 0 0 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.jpnd-article-hero img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+}
+
+.jpnd-article-content {
+  font-size: 17px;
+  line-height: 1.95;
+  color: #1e293b;
+}
+
+.jpnd-article-content p {
+  margin: 0 0 1.4em;
+}
+
+.jpnd-related-section,
+.jpnd-comments-section {
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.jpnd-comment-list {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jpnd-comment-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+.jpnd-comment-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.jpnd-comment-author {
+  font-size: 14.5px;
+  color: var(--navy);
+}
+
+.jpnd-comment-date {
+  font-size: 12.5px;
+  color: var(--text-light);
+}
+
+.jpnd-comment-body p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.jpnd-comment-form-wrap {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.jpnd-comment-form-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.jpnd-comment-notes {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--text-light);
+}
+
+.jpnd-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jpnd-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.jpnd-form-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.jpnd-form-group input,
+.jpnd-form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.jpnd-form-group input:focus,
+.jpnd-form-group textarea:focus {
+  outline: none;
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+}
+
+.jpnd-btn-primary {
+  display: inline-block;
+  background: var(--crimson);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 24px;
+  font-size: 15px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.jpnd-btn-primary:hover {
+  background: var(--crimson-dark);
+}
+
+.jpnd-archive-header {
+  margin-bottom: 24px;
+}
+
+.jpnd-archive-title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.jpnd-archive-desc,
+.jpnd-archive-count {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.jpnd-pagination {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.jpnd-pagination .nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jpnd-pagination .page-numbers {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.jpnd-pagination .page-numbers.current,
+.jpnd-pagination .page-numbers:hover {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+
+.jpnd-empty-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 44px 28px;
+  text-align: center;
+}
+
+.jpnd-404-code {
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--crimson);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.jpnd-empty-search {
+  max-width: 440px;
+  margin: 20px auto 24px;
+}
+
+/* ---------- フッター ---------- */
+.jpnd-footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  padding: 44px 0 24px;
+  margin-top: 20px;
+}
+
+.jpnd-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1.2fr 0.9fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.jpnd-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.jpnd-footer-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #94a3b8;
+}
+
+.jpnd-footer-heading {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.jpnd-footer-cat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.jpnd-footer-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jpnd-footer a:hover {
+  color: #ffffff;
+}
+
+.jpnd-footer-bottom {
+  padding-top: 20px;
+  text-align: center;
+}
+
+.jpnd-copyright {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 1024px) {
+  .jpnd-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .jpnd-cat-blocks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jpnd-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jpnd-archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .jpnd-topbar-tagline {
+    display: none;
+  }
+  .jpnd-header-main-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .jpnd-header-search {
+    max-width: none;
+  }
+  .jpnd-mobile-menu-btn {
+    display: inline-flex;
+  }
+  .jpnd-catnav {
+    display: none;
+  }
+  .jpnd-catnav.is-open {
+    display: block;
+  }
+  .jpnd-catnav-list {
+    flex-wrap: wrap;
+  }
+  .jpnd-hero-title {
+    font-size: 21px;
+  }
+  .jpnd-sub-grid,
+  .jpnd-cat-blocks-grid,
+  .jpnd-archive-grid,
+  .jpnd-form-row,
+  .jpnd-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .jpnd-article-main,
+  .jpnd-page-card {
+    padding: 20px 18px;
+  }
+  .jpnd-article-title {
+    font-size: 23px;
+  }
+  .jpnd-lightbox-caption {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,7 @@
+.git
+.gitignore
+README.md
+README_URDU_HINDI.md
+*.zip
+.DS_Store
+Thumbs.db
