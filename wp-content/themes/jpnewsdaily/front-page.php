@@ -119,11 +119,19 @@ $gallery_query = new WP_Query( array(
                                 <span class="jpnd-meta-sep">・</span>
                                 <span class="jpnd-meta-comments">コメント <?php echo (int) $c_count; ?>件</span>
                             </div>
+                            <?php if ( $index === 0 ) : ?>
                             <h1 class="jpnd-hero-title">
                                 <a href="<?php echo esc_url( get_permalink( $pid ) ); ?>">
                                     <?php echo esc_html( get_the_title( $pid ) ); ?>
                                 </a>
                             </h1>
+                            <?php else : ?>
+                            <h2 class="jpnd-hero-title">
+                                <a href="<?php echo esc_url( get_permalink( $pid ) ); ?>">
+                                    <?php echo esc_html( get_the_title( $pid ) ); ?>
+                                </a>
+                            </h2>
+                            <?php endif; ?>
                             <p class="jpnd-hero-excerpt"><?php echo esc_html( $excerpt ); ?></p>
                         </div>
                     </article>

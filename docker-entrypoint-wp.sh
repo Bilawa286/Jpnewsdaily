@@ -51,6 +51,12 @@ if [ -d "/usr/src/sqlite-database-integration" ]; then
     cp -a /usr/src/sqlite-database-integration "${WP_PATH}/wp-content/plugins/sqlite-database-integration"
 fi
 
+# Sync Yoast SEO plugin (keeps plugin files up to date on every deploy)
+if [ -d "/usr/src/wordpress-seo" ]; then
+    rm -rf "${WP_PATH}/wp-content/plugins/wordpress-seo"
+    cp -a /usr/src/wordpress-seo "${WP_PATH}/wp-content/plugins/wordpress-seo"
+fi
+
 # 3. Generate persistent WordPress security salts if not present
 SALTS_FILE="${WP_PATH}/wp-content/.wp-salts.php"
 if [ ! -f "${SALTS_FILE}" ]; then
@@ -232,6 +238,33 @@ if ! wp core is-installed --allow-root --path="${WP_PATH}" >/dev/null 2>&1; then
 else
     echo "[jpnewsdaily] WordPress already installed."
 fi
+
+# Keep WordPress home/siteurl options aligned with env on every boot
+if [ -n "${WP_HOME:-}" ]; then
+    WP_HOME_NORMALIZED="${WP_HOME%/}"
+    echo "[jpnewsdaily] Updating WordPress home option to ${WP_HOME_NORMALIZED}"
+    wp option update home "${WP_HOME_NORMALIZED}" --allow-root --path="${WP_PATH}" || true
+fi
+if [ -n "${WP_SITEURL:-}" ]; then
+    WP_SITEURL_NORMALIZED="${WP_SITEURL%/}"
+    echo "[jpnewsdaily] Updating WordPress siteurl option to ${WP_SITEURL_NORMALIZED}"
+    wp option update siteurl "${WP_SITEURL_NORMALIZED}" --allow-root --path="${WP_PATH}" || true
+elif [ -n "${WP_HOME:-}" ]; then
+    wp option update siteurl "${WP_HOME%/}" --allow-root --path="${WP_PATH}" || true
+fi
+
+# When the canonical custom domain is active, rewrite leftover Render host URLs
+if [ "${WP_HOME%/}" = "https://jpnewsdaily.com" ]; then
+    echo "[jpnewsdaily] Rewriting leftover onrender.com URLs to https://jpnewsdaily.com..."
+    wp search-replace 'https://jpnewsdaily.onrender.com' 'https://jpnewsdaily.com' --all-tables --precise --allow-root --path="${WP_PATH}" || true
+    wp search-replace 'http://jpnewsdaily.onrender.com' 'https://jpnewsdaily.com' --all-tables --precise --allow-root --path="${WP_PATH}" || true
+    wp search-replace 'https://[A-Za-z0-9.-]+\.onrender\.com' 'https://jpnewsdaily.com' --regex --all-tables --precise --allow-root --path="${WP_PATH}" || true
+    wp search-replace 'http://[A-Za-z0-9.-]+\.onrender\.com' 'https://jpnewsdaily.com' --regex --all-tables --precise --allow-root --path="${WP_PATH}" || true
+fi
+
+# Activate Yoast SEO idempotently, then flush rewrite rules
+wp plugin activate wordpress-seo --allow-root --path="${WP_PATH}" || true
+wp rewrite flush --hard --allow-root --path="${WP_PATH}" || true
 
 # 8. Fix ownership so Apache (www-data) can write uploads, SQLite DB, and plugins/themes
 chown -R www-data:www-data "${WP_PATH}/wp-content" "${WP_PATH}/.htaccess"

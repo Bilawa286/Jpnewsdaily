@@ -22,6 +22,13 @@ RUN mkdir -p /usr/src/sqlite-database-integration \
     && unzip -q /tmp/sqlite-plugin.zip -d /usr/src/ \
     && rm -f /tmp/sqlite-plugin.zip
 
+# Bundle official Yoast SEO plugin and verify the main plugin file is present
+RUN mkdir -p /usr/src/wordpress-seo \
+    && curl -fsSL https://downloads.wordpress.org/plugin/wordpress-seo.latest-stable.zip -o /tmp/wordpress-seo.zip \
+    && unzip -q /tmp/wordpress-seo.zip -d /usr/src/ \
+    && rm -f /tmp/wordpress-seo.zip \
+    && test -f /usr/src/wordpress-seo/wp-seo.php
+
 # Pre-download official Japanese (ja) WordPress core language pack during build for fast boot.
 # The versioned URL is required: /translation/core/latest/ja.zip returns 404.
 RUN mkdir -p /usr/src/wordpress/wp-content/languages \
