@@ -57,6 +57,21 @@ if [ -d "/usr/src/wordpress-seo" ]; then
     cp -a /usr/src/wordpress-seo "${WP_PATH}/wp-content/plugins/wordpress-seo"
 fi
 
+# Sync lightweight full-page cache drop-in & invalidation mu-plugin
+mkdir -p "${WP_PATH}/wp-content/mu-plugins" /tmp/jpnd-page-cache
+if [ -f "/usr/src/jpnd-cache/advanced-cache.php" ]; then
+    cp -a /usr/src/jpnd-cache/advanced-cache.php "${WP_PATH}/wp-content/advanced-cache.php"
+fi
+if [ -f "/usr/src/jpnd-cache/jpnd-page-cache.php" ]; then
+    cp -a /usr/src/jpnd-cache/jpnd-page-cache.php "${WP_PATH}/wp-content/mu-plugins/jpnd-page-cache.php"
+fi
+chown -R www-data:www-data /tmp/jpnd-page-cache
+
+# Sync bundled media uploads without overwriting newer files
+if [ -d "/usr/src/jpnd-uploads" ]; then
+    cp -rn /usr/src/jpnd-uploads/. "${WP_PATH}/wp-content/uploads/" 2>/dev/null || true
+fi
+
 # 3. Generate persistent WordPress security salts if not present
 SALTS_FILE="${WP_PATH}/wp-content/.wp-salts.php"
 if [ ! -f "${SALTS_FILE}" ]; then
@@ -132,7 +147,8 @@ define( 'DB_USER',     getenv( 'WORDPRESS_DB_USER' ) ?: 'root' );
 define( 'DB_PASSWORD', getenv( 'WORDPRESS_DB_PASSWORD' ) ?: '' );
 define( 'DB_HOST',     $db_host !== '' ? $db_host : 'localhost' );
 define( 'DB_CHARSET',  'utf8mb4' );
-define( 'DB_COLLATE',  '' );
+define( 'DB_COLLATE',  getenv( 'WORDPRESS_DB_COLLATE' ) ?: ( $db_host !== '' ? 'utf8mb4_unicode_ci' : '' ) );
+define( 'WP_CACHE',    true );
 
 // SQLite storage directory (used when wp-content/db.php drop-in is active)
 define( 'DB_DIR', __DIR__ . '/wp-content/database/' );
@@ -253,13 +269,11 @@ elif [ -n "${WP_HOME:-}" ]; then
     wp option update siteurl "${WP_HOME%/}" --allow-root --path="${WP_PATH}" || true
 fi
 
-# When the canonical custom domain is active, rewrite leftover Render host URLs
-if [ "${WP_HOME%/}" = "https://jpnewsdaily.com" ]; then
+# When the canonical custom domain is active, rewrite leftover Render host URLs only if needed
+if [ "${WP_HOME%/}" = "https://jpnewsdaily.com" ] && [ "${WP_FORCE_SEARCH_REPLACE:-0}" = "1" ]; then
     echo "[jpnewsdaily] Rewriting leftover onrender.com URLs to https://jpnewsdaily.com..."
     wp search-replace 'https://jpnewsdaily.onrender.com' 'https://jpnewsdaily.com' --all-tables --precise --allow-root --path="${WP_PATH}" || true
     wp search-replace 'http://jpnewsdaily.onrender.com' 'https://jpnewsdaily.com' --all-tables --precise --allow-root --path="${WP_PATH}" || true
-    wp search-replace 'https://[A-Za-z0-9.-]+\.onrender\.com' 'https://jpnewsdaily.com' --regex --all-tables --precise --allow-root --path="${WP_PATH}" || true
-    wp search-replace 'http://[A-Za-z0-9.-]+\.onrender\.com' 'https://jpnewsdaily.com' --regex --all-tables --precise --allow-root --path="${WP_PATH}" || true
 fi
 
 # Activate Yoast SEO idempotently, then flush rewrite rules

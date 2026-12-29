@@ -43,6 +43,11 @@ RUN mkdir -p /usr/src/wordpress/wp-content/languages \
 # Copy custom Japanese News theme into image staging directory
 COPY wp-content/themes/jpnewsdaily /usr/src/jpnewsdaily-theme
 
+# Copy lightweight full-page cache drop-in, invalidation mu-plugin, and durable uploads
+COPY wp-content/advanced-cache.php /usr/src/jpnd-cache/advanced-cache.php
+COPY wp-content/mu-plugins/jpnd-page-cache.php /usr/src/jpnd-cache/jpnd-page-cache.php
+COPY bundled-uploads /usr/src/jpnd-uploads
+
 # Copy entrypoint and idempotent Japanese content seeder
 COPY docker-entrypoint-wp.sh /usr/local/bin/docker-entrypoint-wp.sh
 COPY seed-content.php /usr/local/bin/seed-content.php
