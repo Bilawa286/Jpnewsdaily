@@ -28,8 +28,11 @@ if ( ! is_string( $path ) || $path === '' ) {
     $path = '/';
 }
 
-// Bypass admin, login, REST API, cron, feeds, and XML-RPC
+// Bypass admin, login, REST API, cron, feeds, XML-RPC, and admin-ajax
 if ( preg_match( '#^/(wp-admin|wp-login\.php|wp-json|xmlrpc\.php|wp-cron\.php|wp-signup\.php|wp-activate\.php)#i', $path ) ) {
+    return;
+}
+if ( false !== stripos( $path, 'admin-ajax.php' ) ) {
     return;
 }
 if ( preg_match( '#/feed/?$#i', $path ) ) {

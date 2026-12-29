@@ -52,12 +52,7 @@ get_header();
                     <span>・<a href="#comments">コメント <?php echo (int) $c_count; ?>件</a></span>
                 </div>
 
-                <div class="jpnd-share-bar">
-                    <button type="button" class="jpnd-copy-url-btn" data-copy-url="<?php echo esc_url( get_permalink() ); ?>">
-                        この記事のリンクをコピー
-                    </button>
-                    <a href="#comments" class="jpnd-jump-comment-btn">コメント欄へ移動（<?php echo (int) $c_count; ?>）</a>
-                </div>
+                <?php jpnd_render_share_bar( $pid, $c_count ); ?>
             </header>
 
             <figure class="jpnd-article-hero">
@@ -67,6 +62,8 @@ get_header();
             <div class="jpnd-article-content">
                 <?php the_content(); ?>
             </div>
+
+            <?php jpnd_render_share_bar( $pid, $c_count, 'jpnd-share-bar-end' ); ?>
 
             <!-- 関連記事 -->
             <?php
