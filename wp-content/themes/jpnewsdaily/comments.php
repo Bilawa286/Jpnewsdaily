@@ -11,6 +11,7 @@ if ( post_password_required() ) {
 }
 
 $comment_count = get_comments_number();
+$thread_depth  = max( 3, (int) get_option( 'thread_comments_depth' ) );
 ?>
 
 <section id="comments" class="jpnd-comments-section" aria-label="読者のコメント">
@@ -25,7 +26,12 @@ $comment_count = get_comments_number();
                 'style'       => 'ol',
                 'short_ping'  => true,
                 'avatar_size' => 40,
+                'max_depth'   => $thread_depth,
                 'callback'    => function( $comment, $args, $depth ) {
+                    $comment_id = isset( $comment->comment_ID ) ? (int) $comment->comment_ID : 0;
+                    $approved   = ( isset( $comment->comment_approved ) && '1' === (string) $comment->comment_approved );
+                    $likes      = ( $approved && $comment_id ) ? jpnd_get_comment_like_count( $comment_id ) : 0;
+                    $max_depth  = isset( $args['max_depth'] ) ? (int) $args['max_depth'] : 3;
                     ?>
                     <li <?php comment_class( 'jpnd-comment-item' ); ?> id="comment-<?php comment_ID(); ?>">
                         <div class="jpnd-comment-head">
@@ -40,7 +46,28 @@ $comment_count = get_comments_number();
                             <?php endif; ?>
                             <?php comment_text(); ?>
                         </div>
-                    </li>
+                        <div class="jpnd-comment-actions">
+                            <?php if ( $approved && $comment_id ) : ?>
+                                <button type="button" class="jpnd-like-btn" data-comment-id="<?php echo (int) $comment_id; ?>" aria-pressed="false">
+                                    👍 いいね <span class="jpnd-like-count"><?php echo (int) $likes; ?></span>
+                                </button>
+                            <?php endif; ?>
+                            <?php
+                            comment_reply_link(
+                                array_merge(
+                                    is_array( $args ) ? $args : array(),
+                                    array(
+                                        'reply_text'    => '返信',
+                                        'reply_to_text' => '「%s」に返信する',
+                                        'depth'         => (int) $depth,
+                                        'max_depth'  => $max_depth,
+                                        'before'     => '',
+                                        'after'      => '',
+                                    )
+                                )
+                            );
+                            ?>
+                        </div>
                     <?php
                 },
             ) );
@@ -55,13 +82,14 @@ $comment_count = get_comments_number();
             <?php
             comment_form( array(
                 'title_reply'          => 'コメントを投稿する',
+                'title_reply_to'       => '「%s」に返信する',
                 'title_reply_before'   => '<h3 id="reply-title" class="jpnd-comment-form-title">',
                 'title_reply_after'    => '</h3>',
                 'comment_notes_before' => '<p class="jpnd-comment-notes">メールアドレスが公開されることはありません。必須項目をご入力ください。</p>',
                 'comment_notes_after'  => '',
                 'label_submit'         => 'コメントを送信する',
                 'class_submit'         => 'jpnd-btn-primary',
-                'cancel_reply_link'    => '返信をキャンセル',
+                'cancel_reply_link'    => 'キャンセル',
                 'comment_field'        => '<div class="jpnd-form-group"><label for="comment">コメント内容（必須）</label><textarea id="comment" name="comment" rows="4" required placeholder="この記事へのご意見や感想をご記入ください..."></textarea></div>',
                 'fields'               => array(
                     'author' => '<div class="jpnd-form-row"><div class="jpnd-form-group"><label for="author">お名前（必須）</label><input id="author" name="author" type="text" required placeholder="例：東京在住の読者"></div>',
