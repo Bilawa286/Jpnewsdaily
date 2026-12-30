@@ -47,6 +47,7 @@ $footer_cats = jpnd_get_nav_categories();
                     <?php endif; ?>
                         <li><a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">プライバシーポリシー</a></li>
                         <li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">お問い合わせ</a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>">利用規約・免責事項</a></li>
                     <li><a href="#main-content" class="jpnd-scroll-top">ページの先頭へ戻る</a></li>
                 </ul>
             </div>
